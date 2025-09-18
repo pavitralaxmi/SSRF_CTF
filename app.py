@@ -4,13 +4,13 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# Prefer environment variable, else fallback to random
+
 FLAG = os.environ.get("CTF_FLAG") or f"flag{{ssrf-{secrets.token_hex(8)}}}"
 
 @app.route("/")
 def index():
     return """
-    <h2>SSRF Challenge</h2>
+    
     <p>Submit a URL to fetch:</p>
     <form action="/fetch" method="get">
         <input type="text" name="url" placeholder="http://example.com" style="width:300px"/>
@@ -32,7 +32,7 @@ def fetch():
 
 @app.route("/internal-flag")
 def internal_flag():
-    # Only allow server-side access
+
     if request.remote_addr != "127.0.0.1":
         return "Forbidden", 403
     return FLAG
